@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Экспертная система — Подбор типа сайта | ITG-SOFT</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- шапка -->
+        <header class="header">
+            <div class="header-logo">ITG-SOFT</div>
+            <div class="header-title">Экспертная система подбора типа сайта</div>
+        </header>
+
+        <!-- прогрессбар -->
+        <div class="progress-wrapper">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text" id="progress-text"></div>
+        </div>
+
+        <!-- Экран 1: Приветствие -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <div class="start-icon">🔍</div>
+                <h1>Какой сайт вам нужен?</h1>
+                <p>Ответьте на 6 простых вопросов, и наша экспертная система подберёт оптимальный тип сайта для вашего бизнеса с учётом целей, бюджета и сроков.</p>
+                <div class="start-features">
+                    <div class="start-feature">
+                        <span class="start-feature-icon">📊</span>
+                        <span>6 вопросов</span>
+                    </div>
+                    <div class="start-feature">
+                        <span class="start-feature-icon">⚡</span>
+                        <span>2 минуты</span>
+                    </div>
+                    <div class="start-feature">
+                        <span class="start-feature-icon">🎯</span>
+                        <span>Точный подбор</span>
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-start">
+                    Начать подбор →
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран 2: Вопросы -->
+        <div id="question-screen" class="screen">
+            <div class="question-content">
+                <h2 class="question-title" id="question-title"></h2>
+                <div class="options-container" id="options-container"></div>
+                <div class="question-nav">
+                    <button class="btn-secondary" id="btn-back">← Назад</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран 3: Результат -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <!-- основная рекомендация -->
+                <div class="result-card">
+                    <div class="result-header">
+                        <span class="result-icon" id="result-icon"></span>
+                        <div>
+                            <div class="result-name" id="result-name"></div>
+                            <span class="result-badge">Рекомендовано</span>
+                        </div>
+                    </div>
+                    <p class="result-description" id="result-description"></p>
+                    <div class="result-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Стоимость</span>
+                            <span class="meta-value" id="result-price"></span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Сроки разработки</span>
+                            <span class="meta-value" id="result-timeline"></span>
+                        </div>
+                    </div>
+                    <div class="result-features">
+                        <h3>Что входит:</h3>
+                        <ul id="result-features"></ul>
+                    </div>
+                </div>
+
+                <!-- инфо от движка -->
+                <div class="engine-info">
+                    <h3>Результат анализа</h3>
+                    <div class="confidence-row">
+                        <div class="confidence-bar-wrapper">
+                            <div class="confidence-bar" id="confidence-bar"></div>
+                        </div>
+                        <span class="confidence-value" id="confidence-value"></span>
+                    </div>
+                    <div class="rules-info">
+                        Сработало правил: <span class="rules-count" id="rules-count"></span>
+                    </div>
+                </div>
+
+                <!-- объяснение -->
+                <div class="explanation">
+                    <h3>Почему именно этот тип сайта?</h3>
+                    <p id="result-explanation"></p>
+                </div>
+
+                <!-- альтернативы -->
+                <div id="alternatives"></div>
+
+                <!-- ответы пользователя -->
+                <div class="user-answers-section">
+                    <h3>Ваши ответы</h3>
+                    <div id="user-answers"></div>
+                </div>
+
+                <!-- кнопки -->
+                <div class="result-actions">
+                    <button class="btn-primary" id="btn-restart">Пройти заново</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- футер -->
+        <footer class="footer">
+            <p>© 2026 ITG-SOFT — Экспертная система подбора типа сайта</p>
+        </footer>
+    </div>
+
+    <!-- подключаем скрипты -->
+    <script src="js/knowledge-base.js"></script>
+    <script src="js/inference-engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
